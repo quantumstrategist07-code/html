@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Essential Meta Tags for Social Media -->
+    <meta property="og:title" content="Hulk Coaching Application">
+    <meta property="og:description" content="Apply for 1-on-1 coaching to transform your physique in 120 days">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1200">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="./assets/css/class.css">
+    <script src="./script.js"></script>
+
+
+    <!-- Prevent any external redirects -->
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://images.unsplash.com https://flagcdn.com https://cdnjs.cloudflare.com; img-src 'self' https: data:;">
+    <title>Hulk Coaching Application</title>
+</head>
+
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText">0%</div>
+
+    <div class="container">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()" id="headerBack">←</button>
+            <div class="header-title">
+                <h1>Hulk Coaching Application</h1>
+            </div>
+            <button class="menu-btn">⋯</button>
+        </div>
+
+        <div class="content-wrapper" id="contentWrapper">
+            <div class="overlay"></div>
+            <div class="content">
+                <!-- Screen 0: Intro -->
+                <div id="screen-0" class="screen active intro-screen">
+                    <div class="logo">
+                        <div class="logo-circle">
+                            <span class="logo-text">H</span>
+                        </div>
+                    </div>
+
+                    <h2>HULK COACHING PROGRAM</h2>
+                    <p class="subtitle">By Afnan Ahmad</p>
+
+                    <p class="tagline">The #1 Coaching Program for Men Looking to Achieve Their Dream Physique.</p>
+
+                    <p class="description">In this Coaching Program, you'll learn how to:</p>
+
+                    <div class="benefits">
+                        <div class="benefit-item">
+                            <span class="check">✓</span>
+                            <span>Build Muscle Fast</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="check">✓</span>
+                            <span>Lose Fat Without Starving</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="check">✓</span>
+                            <span>Feel more confident every day</span>
+                        </div>
+                    </div>
+
+                    <div class="cross-items">
+                        <div class="cross-item">
+                            <span class="cross">✗</span>
+                            <span>No Crazy Diets</span>
+                        </div>
+                        <div class="cross-item">
+                            <span class="cross">✗</span>
+                            <span>No Cutting Out Carbs</span>
+                        </div>
+                        <div class="cross-item">
+                            <span class="cross">✗</span>
+                            <span>No Endless Cardio or Living In The Gym</span>
+                        </div>
+                    </div>
+
+                    <div class="stats">
+                        <p>On average, <strong>Hulk members lose 15-30 LBS, drop 8-10% of body fat, and build 5-10 LBS
+                                of lean muscle</strong> in just 120 days 💪</p>
+                    </div>
+
+                    <div class="guarantee">
+                        <strong>100% Guaranteed Results - or your money back.</strong>
+                    </div>
+
+                    <div class="warning">
+                        <span class="warning-icon">⚠️</span>
+                        <span><strong>Serious applicants only!</strong> My spots are limited.</span>
+                    </div>
+                </div>
+
+                <!-- Screen 1: Personal Info -->
+                <div id="screen-1" class="screen form-screen">
+                    <div class="logo">
+                        <div class="logo-circle">
+                            <span class="logo-text">H</span>
+                        </div>
+                    </div>
+
+                    <p class="question-number">1→ This application is for 1-on-1 coaching directly with me (including
+                        custom nutrition, workouts, weekly check-ins & 24/7 messenger chat with me).</p>
+
+                    <p class="description">Only apply if you're 100% serious about transforming your body and life. I'm
+                        looking for driven individuals ready to commit, follow the plan, and get results.*</p>
+
+                    <label>First name *</label>
+                    <input type="text" id="firstName" placeholder="Type your answer here..." autocomplete="given-name">
+
+                    <label>Last name *</label>
+                    <input type="text" id="lastName" placeholder="Type your answer here..." autocomplete="family-name">
+
+                    <label>Phone number *</label>
+                    <div class="phone-input-container">
+                        <div class="country-select-wrapper">
+                            <img id="selectedFlag" class="flag-icon" src="https://flagcdn.com/w40/pk.png" alt="Flag">
+                            <select class="country-code" id="countryCode" onchange="updateFlag()">
+                                <option value="+93" data-country="af">Afghanistan +93</option>
+                                <option value="+355" data-country="al">Albania +355</option>
+                                <option value="+213" data-country="dz">Algeria +213</option>
+                                <option value="+376" data-country="ad">Andorra +376</option>
+                                <option value="+244" data-country="ao">Angola +244</option>
+                                <option value="+54" data-country="ar">Argentina +54</option>
+                                <option value="+374" data-country="am">Armenia +374</option>
+                                <option value="+61" data-country="au">Australia +61</option>
+                                <option value="+43" data-country="at">Austria +43</option>
+                                <option value="+994" data-country="az">Azerbaijan +994</option>
+                                <option value="+973" data-country="bh">Bahrain +973</option>
+                                <option value="+880" data-country="bd">Bangladesh +880</option>
+                                <option value="+375" data-country="by">Belarus +375</option>
+                                <option value="+32" data-country="be">Belgium +32</option>
+                                <option value="+501" data-country="bz">Belize +501</option>
+                                <option value="+229" data-country="bj">Benin +229</option>
+                                <option value="+975" data-country="bt">Bhutan +975</option>
+                                <option value="+591" data-country="bo">Bolivia +591</option>
+                                <option value="+387" data-country="ba">Bosnia +387</option>
+                                <option value="+267" data-country="bw">Botswana +267</option>
+                                <option value="+55" data-country="br">Brazil +55</option>
+                                <option value="+673" data-country="bn">Brunei +673</option>
+                                <option value="+359" data-country="bg">Bulgaria +359</option>
+                                <option value="+226" data-country="bf">Burkina Faso +226</option>
+                                <option value="+257" data-country="bi">Burundi +257</option>
+                                <option value="+855" data-country="kh">Cambodia +855</option>
+                                <option value="+237" data-country="cm">Cameroon +237</option>
+                                <option value="+1" data-country="ca">Canada +1</option>
+                                <option value="+238" data-country="cv">Cape Verde +238</option>
+                                <option value="+236" data-country="cf">Central African Republic +236</option>
+                                <option value="+235" data-country="td">Chad +235</option>
+                                <option value="+56" data-country="cl">Chile +56</option>
+                                <option value="+86" data-country="cn">China +86</option>
+                                <option value="+57" data-country="co">Colombia +57</option>
+                                <option value="+269" data-country="km">Comoros +269</option>
+                                <option value="+242" data-country="cg">Congo +242</option>
+                                <option value="+506" data-country="cr">Costa Rica +506</option>
+                                <option value="+385" data-country="hr">Croatia +385</option>
+                                <option value="+53" data-country="cu">Cuba +53</option>
+                                <option value="+357" data-country="cy">Cyprus +357</option>
+                                <option value="+420" data-country="cz">Czech Republic +420</option>
+                                <option value="+45" data-country="dk">Denmark +45</option>
+                                <option value="+253" data-country="dj">Djibouti +253</option>
+                                <option value="+593" data-country="ec">Ecuador +593</option>
+                                <option value="+20" data-country="eg">Egypt +20</option>
+                                <option value="+503" data-country="sv">El Salvador +503</option>
+                                <option value="+240" data-country="gq">Equatorial Guinea +240</option>
+                                <option value="+291" data-country="er">Eritrea +291</option>
+                                <option value="+372" data-country="ee">Estonia +372</option>
+                                <option value="+251" data-country="et">Ethiopia +251</option>
+                                <option value="+679" data-country="fj">Fiji +679</option>
+                                <option value="+358" data-country="fi">Finland +358</option>
+                                <option value="+33" data-country="fr">France +33</option>
+                                <option value="+241" data-country="ga">Gabon +241</option>
+                                <option value="+220" data-country="gm">Gambia +220</option>
+                                <option value="+995" data-country="ge">Georgia +995</option>
+                                <option value="+49" data-country="de">Germany +49</option>
+                                <option value="+233" data-country="gh">Ghana +233</option>
+                                <option value="+30" data-country="gr">Greece +30</option>
+                                <option value="+502" data-country="gt">Guatemala +502</option>
+                                <option value="+224" data-country="gn">Guinea +224</option>
+                                <option value="+245" data-country="gw">Guinea-Bissau +245</option>
+                                <option value="+592" data-country="gy">Guyana +592</option>
+                                <option value="+509" data-country="ht">Haiti +509</option>
+                                <option value="+504" data-country="hn">Honduras +504</option>
+                                <option value="+852" data-country="hk">Hong Kong +852</option>
+                                <option value="+36" data-country="hu">Hungary +36</option>
+                                <option value="+354" data-country="is">Iceland +354</option>
+                                <option value="+91" data-country="in">India +91</option>
+                                <option value="+62" data-country="id">Indonesia +62</option>
+                                <option value="+98" data-country="ir">Iran +98</option>
+                                <option value="+964" data-country="iq">Iraq +964</option>
+                                <option value="+353" data-country="ie">Ireland +353</option>
+                                <option value="+972" data-country="il">Israel +972</option>
+                                <option value="+39" data-country="it">Italy +39</option>
+                                <option value="+225" data-country="ci">Ivory Coast +225</option>
+                                <option value="+81" data-country="jp">Japan +81</option>
+                                <option value="+962" data-country="jo">Jordan +962</option>
+                                <option value="+7" data-country="kz">Kazakhstan +7</option>
+                                <option value="+254" data-country="ke">Kenya +254</option>
+                                <option value="+965" data-country="kw">Kuwait +965</option>
+                                <option value="+996" data-country="kg">Kyrgyzstan +996</option>
+                                <option value="+856" data-country="la">Laos +856</option>
+                                <option value="+371" data-country="lv">Latvia +371</option>
+                                <option value="+961" data-country="lb">Lebanon +961</option>
+                                <option value="+266" data-country="ls">Lesotho +266</option>
+                                <option value="+231" data-country="lr">Liberia +231</option>
+                                <option value="+218" data-country="ly">Libya +218</option>
+                                <option value="+423" data-country="li">Liechtenstein +423</option>
+                                <option value="+370" data-country="lt">Lithuania +370</option>
+                                <option value="+352" data-country="lu">Luxembourg +352</option>
+                                <option value="+261" data-country="mg">Madagascar +261</option>
+                                <option value="+265" data-country="mw">Malawi +265</option>
+                                <option value="+60" data-country="my">Malaysia +60</option>
+                                <option value="+960" data-country="mv">Maldives +960</option>
+                                <option value="+223" data-country="ml">Mali +223</option>
+                                <option value="+356" data-country="mt">Malta +356</option>
+                                <option value="+222" data-country="mr">Mauritania +222</option>
+                                <option value="+230" data-country="mu">Mauritius +230</option>
+                                <option value="+52" data-country="mx">Mexico +52</option>
+                                <option value="+373" data-country="md">Moldova +373</option>
+                                <option value="+377" data-country="mc">Monaco +377</option>
+                                <option value="+976" data-country="mn">Mongolia +976</option>
+                                <option value="+382" data-country="me">Montenegro +382</option>
+                                <option value="+212" data-country="ma">Morocco +212</option>
+                                <option value="+258" data-country="mz">Mozambique +258</option>
+                                <option value="+95" data-country="mm">Myanmar +95</option>
+                                <option value="+264" data-country="na">Namibia +264</option>
+                                <option value="+977" data-country="np">Nepal +977</option>
+                                <option value="+31" data-country="nl">Netherlands +31</option>
+                                <option value="+64" data-country="nz">New Zealand +64</option>
+                                <option value="+505" data-country="ni">Nicaragua +505</option>
+                                <option value="+227" data-country="ne">Niger +227</option>
+                                <option value="+234" data-country="ng">Nigeria +234</option>
+                                <option value="+850" data-country="kp">North Korea +850</option>
+                                <option value="+389" data-country="mk">North Macedonia +389</option>
+                                <option value="+47" data-country="no">Norway +47</option>
+                                <option value="+968" data-country="om">Oman +968</option>
+                                <option value="+92" data-country="pk" selected>Pakistan +92</option>
+                                <option value="+970" data-country="ps">Palestine +970</option>
+                                <option value="+507" data-country="pa">Panama +507</option>
+                                <option value="+675" data-country="pg">Papua New Guinea +675</option>
+                                <option value="+595" data-country="py">Paraguay +595</option>
+                                <option value="+51" data-country="pe">Peru +51</option>
+                                <option value="+63" data-country="ph">Philippines +63</option>
+                                <option value="+48" data-country="pl">Poland +48</option>
+                                <option value="+351" data-country="pt">Portugal +351</option>
+                                <option value="+974" data-country="qa">Qatar +974</option>
+                                <option value="+40" data-country="ro">Romania +40</option>
+                                <option value="+7" data-country="ru">Russia +7</option>
+                                <option value="+250" data-country="rw">Rwanda +250</option>
+                                <option value="+966" data-country="sa">Saudi Arabia +966</option>
+                                <option value="+221" data-country="sn">Senegal +221</option>
+                                <option value="+381" data-country="rs">Serbia +381</option>
+                                <option value="+65" data-country="sg">Singapore +65</option>
+                                <option value="+421" data-country="sk">Slovakia +421</option>
+                                <option value="+386" data-country="si">Slovenia +386</option>
+                                <option value="+252" data-country="so">Somalia +252</option>
+                                <option value="+27" data-country="za">South Africa +27</option>
+                                <option value="+82" data-country="kr">South Korea +82</option>
+                                <option value="+211" data-country="ss">South Sudan +211</option>
+                                <option value="+34" data-country="es">Spain +34</option>
+                                <option value="+94" data-country="lk">Sri Lanka +94</option>
+                                <option value="+249" data-country="sd">Sudan +249</option>
+                                <option value="+597" data-country="sr">Suriname +597</option>
+                                <option value="+46" data-country="se">Sweden +46</option>
+                                <option value="+41" data-country="ch">Switzerland +41</option>
+                                <option value="+963" data-country="sy">Syria +963</option>
+                                <option value="+886" data-country="tw">Taiwan +886</option>
+                                <option value="+992" data-country="tj">Tajikistan +992</option>
+                                <option value="+255" data-country="tz">Tanzania +255</option>
+                                <option value="+66" data-country="th">Thailand +66</option>
+                                <option value="+228" data-country="tg">Togo +228</option>
+                                <option value="+216" data-country="tn">Tunisia +216</option>
+                                <option value="+90" data-country="tr">Turkey +90</option>
+                                <option value="+993" data-country="tm">Turkmenistan +993</option>
+                                <option value="+256" data-country="ug">Uganda +256</option>
+                                <option value="+380" data-country="ua">Ukraine +380</option>
+                                <option value="+971" data-country="ae">United Arab Emirates +971</option>
+                                <option value="+44" data-country="gb">United Kingdom +44</option>
+                                <option value="+1" data-country="us">United States +1</option>
+                                <option value="+598" data-country="uy">Uruguay +598</option>
+                                <option value="+998" data-country="uz">Uzbekistan +998</option>
+                                <option value="+58" data-country="ve">Venezuela +58</option>
+                                <option value="+84" data-country="vn">Vietnam +84</option>
+                                <option value="+967" data-country="ye">Yemen +967</option>
+                                <option value="+260" data-country="zm">Zambia +260</option>
+                                <option value="+263" data-country="zw">Zimbabwe +263</option>
+                            </select>
+                        </div>
+                        <input type="tel" class="phone-input" id="phone" placeholder="Phone number" autocomplete="tel">
+                    </div>
+                </div>
+
+                <!-- Screen 2: Age -->
+                <div id="screen-2" class="screen form-screen">
+                    <div class="logo">
+                        <div class="logo-circle">
+                            <span class="logo-text">H</span>
+                        </div>
+                    </div>
+
+                    <p class="question-number">2→ How old are you?*</p>
+
+                    <input type="number" id="age" placeholder="Type your answer here..." min="16" max="100">
+                </div>
+
+                <!-- Screen 3: Instagram -->
+                <div id="screen-3" class="screen form-screen">
+                    <div class="logo">
+                        <div class="logo-circle">
+                            <span class="logo-text">H</span>
+                        </div>
+                    </div>
+
+                    <p class="question-number">3→ What is your Instagram handle/username? (If selected for the program,
+                        I will reach out to you via Instagram.)*</p>
+
+                    <p class="example">Ex: @yourname.fit</p>
+
+                    <input type="text" id="instagram" placeholder="Type your answer here...">
+                </div>
+
+                <!-- Screen 4: Location -->
+                <div id="screen-4" class="screen form-screen">
+                    <div class="logo">
+                        <div class="logo-circle">
+                            <span class="logo-text">H</span>
+                        </div>
+                    </div>
+
+                    <p class="question-number">4→ Where are you located? (City & Country)</p>
+
+                    <p class="example">Ex: New York, US</p>
+
+                    <input type="text" id="location" placeholder="Type your answer here...">
+                </div>
+
+                <!-- Screen 5: Profession -->
+                <div id="screen-5" class="screen form-screen">
+                    <div class="logo">
+                        <div class="logo-circle">
+                            <span class="logo-text">H</span>
+                        </div>
+                    </div>
+
+                    <p class="question-number">5→ What is your profession? (this helps me tailor the program to your
+                        lifestyle)</p>
+
+                    <p class="example">Ex: Police Officer, Nurse, Electrician, etc...</p>
+
+                    <input type="text" id="profession" placeholder="Type your answer here...">
+                </div>
+
+                <!-- Screen 6: Goals -->
+                <div id="screen-6" class="screen form-screen">
+                    <div class="logo">
+                        <div class="logo-circle">
+                            <span class="logo-text">H</span>
+                        </div>
+                    </div>
+
+                    <p class="question-number">6→ What specific fitness goals are you looking to achieve in the next 4-6
+                        months?*</p>
+
+                    <textarea id="goals" placeholder="Type your answer here..."></textarea>
+                </div>
+
+                <!-- Screen 7: Obstacles -->
+                <div id="screen-7" class="screen form-screen">
+                    <div class="logo">
+                        <div class="logo-circle">
+                            <span class="logo-text">H</span>
+                        </div>
+                    </div>
+
+                    <p class="question-number">7→ What is the biggest thing stopping you from hitting your goal right
+                        now?*</p>
+
+                    <textarea id="obstacles" placeholder="Type your answer here..."></textarea>
+                </div>
+
+                <!-- Screen 8: Income -->
+                <div id="screen-8" class="screen form-screen">
+                    <div class="logo">
+                        <div class="logo-circle">
+                            <span class="logo-text">H</span>
+                        </div>
+                    </div>
+
+                    <p class="question-number">8→ To help me recommend the best plan for you, what's your current
+                        monthly income range?*</p>
+
+                    <button class="option-btn" onclick="selectOption(8, 'A', '$0/ Unemployed')">
+                        <span class="option-label">A</span>
+                        <span>$0/ Unemployed</span>
+                    </button>
+                    <button class="option-btn" onclick="selectOption(8, 'B', '$0 - $1000 USD / mo')">
+                        <span class="option-label">B</span>
+                        <span>$0 - $1000 USD / mo</span>
+                    </button>
+                    <button class="option-btn" onclick="selectOption(8, 'C', '$1000 - $2000 USD / mo')">
+                        <span class="option-label">C</span>
+                        <span>$1000 - $2000 USD / mo</span>
+                    </button>
+                    <button class="option-btn" onclick="selectOption(8, 'D', '$2000 - $3000 USD / mo')">
+                        <span class="option-label">D</span>
+                        <span>$2000 - $3000 USD / mo</span>
+                    </button>
+                    <button class="option-btn" onclick="selectOption(8, 'E', '$3000 - $5000 USD / mo')">
+                        <span class="option-label">E</span>
+                        <span>$3000 - $5000 USD / mo</span>
+                    </button>
+                    <button class="option-btn" onclick="selectOption(8, 'F', '$5000+ USD / mo')">
+                        <span class="option-label">F</span>
+                        <span>$5000+ USD / mo</span>
+                    </button>
+                </div>
+
+                <!-- Screen 9: Investment -->
+                <div id="screen-9" class="screen form-screen">
+                    <div class="logo">
+                        <div class="logo-circle">
+                            <span class="logo-text">H</span>
+                        </div>
+                    </div>
+
+                    <p class="question-number">9→ How much would you be willing to invest to work with one of the best
+                        coaches online to change your physique, mindset, motivation and life?*</p>
+
+                    <p class="description">100% money back guarantee</p>
+
+                    <button class="option-btn" onclick="selectOption(9, 'A', '$500+ per month')">
+                        <span class="option-label">A</span>
+                        <span>$500+ per month</span>
+                    </button>
+                    <button class="option-btn" onclick="selectOption(9, 'B', '$400 per month')">
+                        <span class="option-label">B</span>
+                        <span>$400 per month</span>
+                    </button>
+                    <button class="option-btn" onclick="selectOption(9, 'C', '$300 per month')">
+                        <span class="option-label">C</span>
+                        <span>$300 per month</span>
+                    </button>
+                    <button class="option-btn" onclick="selectOption(9, 'D', 'Less than $300 per month')">
+                        <span class="option-label">D</span>
+                        <span>Less than $300 per month</span>
+                    </button>
+                    <button class="option-btn" onclick="selectOption(9, 'E', 'I can\'t invest anything right now')">
+                        <span class="option-label">E</span>
+                        <span>I can't invest anything right now</span>
+                    </button>
+                </div>
+
+                <!-- Screen 10: Thank You -->
+                <div id="screen-10" class="screen form-screen thank-you">
+                    <div class="logo">
+                        <div class="logo-circle">
+                            <span class="logo-text">H</span>
+                        </div>
+                    </div>
+
+                    <h2>Thank you for applying!</h2>
+
+                    <p>I'll review your application and if selected, I'll reach out to you within the next 24-48 hours.
+                    </p>
+
+                    <div class="instagram-icon">📱</div>
+
+                    <p>In the meantime, keep an eye on your Instagram DMs!</p>
+                </div>
+
+                <!-- Loading Screen -->
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 20px; color: rgba(255,255,255,0.7);">Submitting your application...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container" id="btnContainer">
+            <button class="btn-back" id="backBtn" onclick="previousScreen()" style="display: none;">←</button>
+            <button class="btn-primary" id="nextBtn" onclick="nextScreen()">APPLY HERE</button>
+        </div>
+    </div>
+
+</body>
+
+</html>
